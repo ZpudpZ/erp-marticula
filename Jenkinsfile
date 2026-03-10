@@ -10,7 +10,7 @@ pipeline {
         stage('Descargar Codigo') {
             steps {
                 checkout scm
-                echo "Cidog descargado de Gitea"
+                echo "Codido descargado de Gitea"
             }
         }
 
