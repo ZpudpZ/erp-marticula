@@ -1,7 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'lorisleiva/laravel-docker:8.2'
+            image 'lorisleiva/laravel-docker:8.4'
             args '-u root:root'
         }
     }
