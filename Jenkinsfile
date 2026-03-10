@@ -24,7 +24,7 @@ pipeline {
         stage('Compilar Frontend') {
             steps {
                 echo "Instalando dependencias de Node"
-                sh 'npm install'
+                sh 'npm install --legacy-peer-deps'
                 echo "Compilando assets con Vite"
                 sh 'npm run build'
             }
