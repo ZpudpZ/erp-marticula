@@ -196,7 +196,7 @@ function handleImageError() {
                                 <h2
                                     class="text-xl font-semibold text-black dark:text-white"
                                 >
-                                    Laracasts Test 1
+                                    Laracasts Test 2
                                 </h2>
 
                                 <p class="mt-4 text-sm/relaxed">
