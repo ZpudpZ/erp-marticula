@@ -33,7 +33,7 @@ pipeline {
         stage('Empaquetar para Produccion') {
             steps {
                 echo "Creando archivo comprimido para enviar al servidor"
-                sh 'tar -czf erp-build.tar.gz app bootstrap config database public resources routes storage vendor package.json composer.json'
+                sh 'tar -czf erp-build.tar.gz app bootstrap config database public resources routes storage vendor package.json composer.json artisan'
                 echo "Construccion finalizada, el paquete erp-build.tar.gz esta listo para el despliegue."
             }
         }
