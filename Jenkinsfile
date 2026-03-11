@@ -37,5 +37,35 @@ pipeline {
                 echo "Construccion finalizada, el paquete erp-build.tar.gz esta listo para el despliegue."
             }
         }
+
+        stage('Desplegar en AWS EC2') {
+            steps {
+                sshagent(['aws-ec2-key']) {
+                    sh '''
+                        export SSH_OPTIONS="-o StrictHostKeyChecking=no"
+
+                        echo "Enviando paquete a AWS"
+                        scp $SSH_OPTIONS erp-build-tar-gz ubuntu@3.23.17.120:/var/www/erp-unap/
+
+                        echo "Ejecutando comandos de instalacion en AWS"
+                        ssh $SSH_OPTIONS ubuntu@3.23.17.120 "
+                            cd /var/www/erp-unap
+
+                            #Descomprimir y limpiar
+                            tar -xzf erp-build.tar.gz
+                            rm erp-build.tar.gz
+
+                            #Permisos de seguridad criticos
+                            sudo chown -R ubuntu:www-data storage bootstrap/cache
+                            sudo chmod -R 775 storage bootstrap/cache
+
+                            php artisan optimize:clear
+                            php artisan migrate --force
+                        "
+                        echo "Despiegle Exitoso."
+                    '''
+                }
+            }
+        }
     }
 }
