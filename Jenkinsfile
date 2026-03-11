@@ -42,27 +42,27 @@ pipeline {
             steps {
                 sshagent(['aws-ec2-key']) {
                     sh '''
+                        #Desactivamos la confirmación de huella para que no se quede pausado
                         export SSH_OPTIONS="-o StrictHostKeyChecking=no"
 
-                        echo "Enviando paquete a AWS"
-                        scp $SSH_OPTIONS erp-build-tar-gz ubuntu@3.23.17.120:/var/www/erp-unap/
+                        echo "Enviando paquete a AWS..."
+                        scp $SSH_OPTIONS erp-build.tar.gz ubuntu@3.23.17.120:/var/www/erp-unap/
 
-                        echo "Ejecutando comandos de instalacion en AWS"
+                        echo "Ejecutando comandos de instalación en AWS..."
                         ssh $SSH_OPTIONS ubuntu@3.23.17.120 "
                             cd /var/www/erp-unap
 
-                            #Descomprimir y limpiar
                             tar -xzf erp-build.tar.gz
                             rm erp-build.tar.gz
 
-                            #Permisos de seguridad criticos
+                            #Permisos de seguridad críticos
                             sudo chown -R ubuntu:www-data storage bootstrap/cache
                             sudo chmod -R 775 storage bootstrap/cache
 
                             php artisan optimize:clear
                             php artisan migrate --force
                         "
-                        echo "Despiegle Exitoso."
+                        echo "Despliege Exitoso."
                     '''
                 }
             }
