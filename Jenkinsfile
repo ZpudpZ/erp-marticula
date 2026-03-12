@@ -39,7 +39,7 @@ pipeline {
                 echo "Verificando integridad de codigo"
                 sh 'php artisan route:list > /dev/null'
 
-                echo "Pruebas unitarias"
+                echo "Pruebas Automatizadas (Testing)"
                 sh 'DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test'
                 echo "El codigo ha pasado la prueba de integridad"
             }
