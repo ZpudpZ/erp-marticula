@@ -30,6 +30,21 @@ pipeline {
             }
         }
 
+        stage('Validacion de codigo (Testing)') {
+            steps {
+                echo "Preparando entorno de prueba"
+                sh 'cp .env.example .env'
+                sh 'php artisan key:generate'
+
+                echo "Verificando integridad de codigo"
+                sh 'php artisan route:list > /dev/null'
+
+                echo "Pruebas unitarias"
+                sh 'DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test'
+                echo "El codigo ha pasado la prueba de integridad"
+            }
+        }
+
         stage('Empaquetar para Produccion') {
             steps {
                 echo "Creando archivo comprimido para enviar al servidor"
