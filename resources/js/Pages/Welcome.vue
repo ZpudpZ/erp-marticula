@@ -91,8 +91,7 @@ function handleImageError() {
                                             Módulo de Matrículas
                                         </h2>
                                         <p class="mt-4 text-sm text-slate-500 leading-relaxed">
-                                            Bienvenido al sistema transaccional de gestión académica. Este módulo permite a los estudiantes realizar su matrícula en línea con validación de vacantes en tiempo real, y otorga herramientas de control a la administración de la UNA-Puno.
-                                        </p>
+                                            Este entorno corresponde a una versión de prueba del sistema transaccional de gestión académica. Su objetivo es evaluar el funcionamiento del módulo de matrícula en línea, incluyendo la validación de vacantes en tiempo real y el flujo de registro de cursos.                                        </p>
                                     </div>
                                 </div>
                             </div>
