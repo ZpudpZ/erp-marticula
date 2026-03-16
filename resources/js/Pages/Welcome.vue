@@ -27,7 +27,7 @@ function handleImageError() {
 </script>
 
 <template>
-    <Head title="Inicio - ERP UNA" />
+    <Head title="Inicio - Matricula" />
     <div class="bg-slate-50 text-slate-600 font-sans min-h-screen">
         <div class="relative flex min-h-screen flex-col items-center justify-center selection:bg-slate-800 selection:text-white">
             <div class="relative w-full max-w-2xl px-6 lg:max-w-7xl">
@@ -36,7 +36,7 @@ function handleImageError() {
                     <div class="flex lg:col-start-2 lg:justify-center">
                         <div class="text-center">
                             <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">
-                                ERP UNA-PUNO
+                                ERP MATRICULA
                             </h1>
                             <p class="text-xs font-semibold text-slate-500 mt-1 uppercase tracking-widest">
                                 Oficina de Tecnologías de Información
@@ -157,7 +157,7 @@ function handleImageError() {
                 </main>
 
                 <footer class="py-16 text-center text-xs font-mono text-slate-400">
-                    ERP UNA-PUNO - Desarrollado por OTI (Laravel v{{ laravelVersion }} / PHP v{{ phpVersion }})
+                    ERP Matriculas - Desarrollado por OTI (Laravel v{{ laravelVersion }} / PHP v{{ phpVersion }})
                 </footer>
             </div>
         </div>
