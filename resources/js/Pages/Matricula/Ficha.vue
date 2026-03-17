@@ -29,7 +29,7 @@ const imprimirFicha = () => {
             </div>
         </template>
 
-        <div class="py-8 min-h-screen bg-gray-100 print:bg-white print:py-0">
+        <div class="py-8 min-h-screen print:min-h-0 bg-gray-100 print:bg-white print:py-0">
             <div class="max-w-4xl mx-auto bg-white p-10 shadow-lg border border-gray-200 print:shadow-none print:border-none print:p-0">
 
                 <div class="text-center border-b-2 border-slate-800 pb-6 mb-8 print:pb-4 print:mb-4">
@@ -89,7 +89,7 @@ const imprimirFicha = () => {
                     </table>
                 </div>
 
-                <div class="mt-24 pt-8 print:mt-16 print:pt-4 grid grid-cols-2 gap-8 text-center text-sm font-bold text-gray-600 hidden print:grid break-inside-avoid">
+                <div class="mt-24 pt-8 print:mt-12 print:pt-4 grid grid-cols-2 gap-8 text-center text-sm font-bold text-gray-600 hidden print:grid break-inside-avoid">
                     <div>
                         <div class="w-48 mx-auto border-t border-gray-800 pt-2">Firma del Estudiante</div>
                     </div>
@@ -105,10 +105,15 @@ const imprimirFicha = () => {
 
 <style>
 @media print {
-    body {
+    html, body {
+        height: auto;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
+
     @page {
         margin: 1cm;
     }
