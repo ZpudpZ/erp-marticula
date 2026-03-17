@@ -36,7 +36,7 @@ function handleImageError() {
                     <div class="flex lg:col-start-2 lg:justify-center">
                         <div class="text-center">
                             <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">
-                                ERP MATRICULA (Test 5)
+                                ERP MATRICULA (Test 6)
                             </h1>
                             <p class="text-xs font-semibold text-slate-500 mt-1 uppercase tracking-widest">
                                 Oficina de Tecnologías de Información
